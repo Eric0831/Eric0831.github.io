@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tesla Fleet API 授權登入</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 520px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #111; }
+    h1 { font-size: 1.35rem; margin-bottom: 0.5rem; }
+    p { color: #444; font-size: 0.95rem; }
+    input { width: 100%; box-sizing: border-box; padding: 12px; font-size: 1rem; border: 1px solid #ccc; border-radius: 8px; margin: 12px 0; }
+    button { width: 100%; padding: 12px; font-size: 1rem; font-weight: 600; background: #111; color: #fff; border: 0; border-radius: 8px; cursor: pointer; }
+    button:hover { background: #333; }
+    .note { font-size: 0.85rem; color: #666; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <h1>Tesla Fleet API 授權登入</h1>
+  <p>請貼上你的 Tesla 應用程式 <strong>Client ID</strong>（只需要 Client ID，不需要 Secret），按下按鈕就會前往 Tesla 官方授權頁。</p>
+  <input id="cid" type="text" placeholder="貼上 Client ID（例如 1234abcd-...）" autocomplete="off" />
+  <button id="go" type="button">前往 Tesla 官方授權</button>
+  <p class="note">此頁只在你的瀏覽器本機組合網址，不會儲存或傳送任何資料。授權完成後會導回 callback 頁面顯示一次性授權碼。</p>
+  <script>
+    document.getElementById("go").addEventListener("click", function () {
+      var cid = document.getElementById("cid").value.trim();
+      if (!cid) { alert("請先貼上 Client ID"); return; }
+      var state = Math.random().toString(36).slice(2) + Date.now().toString(36);
+      var params = new URLSearchParams({
+        client_id: cid,
+        locale: "zh-TW",
+        prompt: "login",
+        redirect_uri: "https://eric0831.github.io/callback.html",
+        response_type: "code",
+        scope: "openid offline_access vehicle_device_data vehicle_location vehicle_cmds vehicle_charging_cmds",
+        state: state
+      });
+      window.location.href = "https://auth.tesla.com/oauth2/v3/authorize?" + params.toString();
+    });
+  </script>
+</body>
+</html>
